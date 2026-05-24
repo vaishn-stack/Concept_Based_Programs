@@ -1,0 +1,55 @@
+#include<iostream>
+using namespace std;
+
+class Base
+{
+    public:
+        int i,j;
+
+        void fun()
+        {
+            cout<<"Inside base fun\n";
+        }
+
+        void gun()
+        {
+            cout<<"Inside base gun\n";
+        }
+
+        void sun()
+        {
+            cout<<"Inside base sun\n";
+        }
+
+}; // 8 bytes
+
+class Derived : public Base
+{
+    public: 
+        int x,y;
+
+        void fun()                 // Redefinition
+        {
+            cout<<"Inside derived fun\n";
+        }
+
+        void sun()                // Redefinition
+        {
+            cout<<"Inside derived sun\n";
+        }
+
+        // definition
+         void run()                
+        {
+            cout<<"Inside derived run\n";
+        }
+
+};  // 16 bytes
+
+int main()
+{
+    cout<<sizeof(Base)<<"\n";    // 8
+    cout<<sizeof(Derived)<<"\n"; // 16
+
+    return 0;
+}
